@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAR LAKBIRA - جلابة وثياب رجالية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #8B6914;
+    --dark: #0D0A06;
+    --dark2: #1A1509;
+    --dark3: #241E10;
+    --cream: #F5EDD8;
+    --cream2: #EDE0C4;
+    --text-light: #F0E6CC;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--dark);
+    color: var(--text-light);
+    overflow-x: hidden;
+  }
+
+  /* ===== NOISE TEXTURE OVERLAY ===== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 999;
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(180deg, rgba(13,10,6,0.97) 0%, transparent 100%);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Amiri', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 1px;
+  }
+
+  .nav-logo span { color: var(--cream); }
+
+  .nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--cream2);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--dark) !important;
+    padding: 8px 22px;
+    border-radius: 2px;
+    font-weight: 700 !important;
+    transition: background 0.3s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--dark) !important; }
+  .nav-cta::after { display: none !important; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 40px 80px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.05) 0%, transparent 60%),
+      linear-gradient(180deg, var(--dark) 0%, var(--dark2) 100%);
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(201,168,76,0.02) 40px, rgba(201,168,76,0.02) 41px),
+      repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(201,168,76,0.02) 40px, rgba(201,168,76,0.02) 41px);
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    max-width: 800px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    padding: 6px 20px;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 10px;
+    animation: fadeDown 0.8s 0.1s ease both;
+  }
+
+  .hero-title .gold { color: var(--gold); }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: rgba(240,230,204,0.6);
+    margin-bottom: 40px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    animation: fadeDown 0.8s 0.2s ease both;
+  }
+
+  .hero-divider {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 40px;
+    animation: fadeDown 0.8s 0.3s ease both;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeDown 0.8s 0.4s ease both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--dark);
+    padding: 14px 36px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+    letter-spacing: 0.5px;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(201,168,76,0.3);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--gold);
+    padding: 14px 36px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    border: 1px solid rgba(201,168,76,0.5);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.1);
+    transform: translateY(-2px);
+  }
+
+  /* ===== DECORATIVE ORNAMENT ===== */
+  .ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 1.5rem;
+    opacity: 0.6;
+    margin: 10px 0;
+    letter-spacing: 8px;
+  }
+
+  /* ===== SECTION STYLES ===== */
+  section { padding: 100px 40px; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--cream);
+    margin-bottom: 16px;
+  }
+
+  .section-line {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto;
+  }
+
+  /* ===== FEATURES ===== */
+  .features {
+    background: var(--dark2);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .feature-card {
+    text-align: center;
+    padding: 40px 20px;
+    border: 1px solid rgba(201,168,76,0.1);
+    background: rgba(201,168,76,0.02);
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+
+  .feature-card:hover { 
+    background: rgba(201,168,76,0.06);
+    transform: translateY(-4px);
+  }
+  .feature-card:hover::before { transform: scaleX(1); }
+
+  .feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .feature-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .feature-text {
+    font-size: 0.88rem;
+    color: rgba(240,230,204,0.55);
+    line-height: 1.7;
+  }
+
+  /* ===== PRODUCTS ===== */
+  .products { background: var(--dark); }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .product-card {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.12);
+    overflow: hidden;
+    transition: all 0.4s;
+    cursor: pointer;
+  }
+
+  .product-card:hover {
+    border-color: rgba(201,168,76,0.4);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 30px rgba(201,168,76,0.08);
+  }
+
+  .product-img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+    background: var(--dark3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-img-placeholder {
+    width: 100%;
+    height: 320px;
+    background: linear-gradient(135deg, var(--dark3) 0%, #2A2210 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: rgba(201,168,76,0.4);
+    font-size: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-img-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(201,168,76,0.03) 20px, rgba(201,168,76,0.03) 21px);
+  }
+
+  .product-img-placeholder .prod-icon { position: relative; z-index: 1; }
+  .product-img-placeholder .prod-label {
+    position: relative;
+    z-index: 1;
+    font-size: 0.85rem;
+    font-family: 'Cairo', sans-serif;
+    color: rgba(201,168,76,0.5);
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    z-index: 2;
+  }
+
+  .product-info {
+    padding: 24px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .product-category {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .product-name {
+    font-family: 'Amiri', serif;
+    font-size: 1.3rem;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+
+  .product-desc {
+    font-size: 0.83rem;
+    color: rgba(240,230,204,0.5);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .product-price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .product-price span {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: rgba(240,230,204,0.4);
+    margin-right: 4px;
+  }
+
+  .btn-order {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 8px 18px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+
+  .btn-order:hover {
+    background: var(--gold);
+    color: var(--dark);
+  }
+
+  /* ===== ORDER SECTION ===== */
+  .order-section {
+    background: var(--dark2);
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .order-container {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .order-form {
+    background: var(--dark3);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 50px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .order-form::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light), var(--gold), var(--gold-dark));
+  }
+
+  .form-corner {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-color: rgba(201,168,76,0.3);
+    border-style: solid;
+    border-width: 0;
+  }
+  .form-corner.tl { top: 12px; right: 12px; border-top-width: 1px; border-right-width: 1px; }
+  .form-corner.br { bottom: 12px; left: 12px; border-bottom-width: 1px; border-left-width: 1px; }
+
+  .form-group {
+    margin-bottom: 24px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    background: rgba(201,168,76,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--cream);
+    padding: 14px 18px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+    outline: none;
+    -webkit-appearance: none;
+  }
+
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.08);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.08);
+  }
+
+  .form-input::placeholder, .form-textarea::placeholder {
+    color: rgba(240,230,204,0.25);
+  }
+
+  .form-select option {
+    background: var(--dark2);
+    color: var(--cream);
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .btn-submit {
+    width: 100%;
+    background: var(--gold);
+    color: var(--dark);
+    padding: 18px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 900;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .btn-submit:hover {
+    background: var(--gold-light);
+    box-shadow: 0 8px 30px rgba(201,168,76,0.35);
+    transform: translateY(-2px);
+  }
+
+  .btn-submit:active { transform: translateY(0); }
+
+  .whatsapp-note {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.82rem;
+    color: rgba(240,230,204,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .wa-icon {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background: #25D366;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ===== SUCCESS MESSAGE ===== */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 30px;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.3);
+    margin-top: 20px;
+  }
+
+  .success-msg.show { display: block; }
+
+  .success-msg h3 {
+    font-family: 'Amiri', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .success-msg p {
+    color: rgba(240,230,204,0.6);
+    font-size: 0.9rem;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 60px 40px 30px;
+  }
+
+  .footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 50px;
+  }
+
+  .footer-brand .brand-name {
+    font-family: 'Amiri', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .footer-brand p {
+    font-size: 0.88rem;
+    color: rgba(240,230,204,0.45);
+    line-height: 1.8;
+    max-width: 280px;
+  }
+
+  .footer-col h4 {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    color: rgba(240,230,204,0.45);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: color 0.3s;
+  }
+  .footer-col ul li a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-top: 24px;
+    border-top: 1px solid rgba(201,168,76,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-bottom p {
+    font-size: 0.8rem;
+    color: rgba(240,230,204,0.25);
+  }
+
+  .footer-bottom .gold { color: var(--gold); }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate { animation: fadeUp 0.7s ease both; }
+
+  /* ===== FLOATING WA BUTTON ===== */
+  .wa-float {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 58px;
+    height: 58px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 998;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    text-decoration: none;
+    transition: all 0.3s;
+    animation: pulse 2s infinite;
+  }
+
+  .wa-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 30px rgba(37,211,102,0.6);
+  }
+
+  .wa-float svg { width: 30px; height: 30px; fill: white; }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 4px 35px rgba(37,211,102,0.7); }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    section { padding: 70px 20px; }
+    .hero { padding: 100px 20px 60px; }
+    .form-row { grid-template-columns: 1fr; }
+    .order-form { padding: 30px 24px; }
+    .footer-content { grid-template-columns: 1fr; gap: 30px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/212704965316" target="_blank" class="wa-float" title="تواصل معنا واتساب">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo">DAR <span>LAKBIRA</span></a>
+  <ul class="nav-links">
+    <li><a href="#products">منتجاتنا</a></li>
+    <li><a href="#features">مميزاتنا</a></li>
+    <li><a href="#order">اطلب الآن</a></li>
+    <li><a href="#order" class="nav-cta">اطلب الآن</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ جلابة وثياب رجالية أصيلة ✦</div>
+    <h1 class="hero-title">DAR <span class="gold">LAKBIRA</span></h1>
+    <p class="hero-subtitle">أجود الجلابات والثياب المغربية الأصيلة للرجال</p>
+    <div class="hero-divider"></div>
+    <p style="color:rgba(240,230,204,0.5); font-size:0.9rem; margin-bottom:40px; line-height:1.8;">
+      نقدم لكم أرقى تشكيلة من الجلابات المغربية التقليدية والعصرية<br>
+      مصنوعة من أجود الأقمشة بأيدي حرفيين مهرة
+    </p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">🛍️ اكتشف المنتجات</a>
+      <a href="#order" class="btn-secondary">📦 اطلب الآن</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-header">
+    <div class="section-tag">✦ لماذا دار الاكبيرة</div>
+    <h2 class="section-title">جودة لا تضاهى</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="feature-icon">🧵</span>
+      <div class="feature-title">أقمشة فاخرة</div>
+      <p class="feature-text">نستخدم أجود أنواع الأقمشة المغربية والمستوردة لضمان راحة وأناقة لا مثيل لهما</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">✂️</span>
+      <div class="feature-title">خياطة احترافية</div>
+      <p class="feature-text">كل قطعة مصنوعة بعناية فائقة على يد حرفيين مهرة يتقنون فن التطريز المغربي</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🚚</span>
+      <div class="feature-title">توصيل للمنزل</div>
+      <p class="feature-text">نوصل طلبيتك إلى باب منزلك في جميع أنحاء المغرب بسرعة وأمان</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">💬</span>
+      <div class="feature-title">خدمة واتساب</div>
+      <p class="feature-text">تواصل معنا مباشرة عبر واتساب لأي استفسار أو متابعة طلبيتك في أي وقت</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-header">
+    <div class="section-tag">✦ تشكيلتنا</div>
+    <h2 class="section-title">منتجاتنا المميزة</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="products-grid">
+
+    <!-- Product 1 -->
+    <div class="product-card">
+      <div class="product-img-placeholder" style="position:relative;">
+        <div class="product-badge">الأكثر طلباً</div>
+        <div class="prod-icon">👘</div>
+        <div class="prod-label">جلابة رجالية</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">جلابة</div>
+        <div class="product-name">جلابة مغربية فاخرة</div>
+        <p class="product-desc">جلابة كلاسيكية مطرزة بخيوط ذهبية، مثالية للمناسبات والأعياد</p>
+        <div class="product-footer">
+          <div class="product-price"><span>من</span>350 درهم</div>
+          <a href="#order" class="btn-order">اطلب الآن</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card">
+      <div class="product-img-placeholder">
+        <div class="prod-icon">🥻</div>
+        <div class="prod-label">جلابة عصرية</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">جلابة</div>
+        <div class="product-name">جلابة عصرية أنيقة</div>
+        <p class="product-desc">تصميم عصري يجمع بين الأصالة والحداثة، مناسبة للخروج اليومي</p>
+        <div class="product-footer">
+          <div class="product-price"><span>من</span>280 درهم</div>
+          <a href="#order" class="btn-order">اطلب الآن</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card">
+      <div class="product-img-placeholder">
+        <div class="product-badge" style="position:absolute;top:16px;right:16px;">جديد</div>
+        <div class="prod-icon">👔</div>
+        <div class="prod-label">ثوب رجالي</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">ثياب</div>
+        <div class="product-name">ثوب رجالي فاخر</div>
+        <p class="product-desc">ثوب أبيض ناصع بقماش عالي الجودة، مريح وأنيق لجميع المناسبات</p>
+        <div class="product-footer">
+          <div class="product-price"><span>من</span>220 درهم</div>
+          <a href="#order" class="btn-order">اطلب الآن</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product-card">
+      <div class="product-img-placeholder">
+        <div class="prod-icon">🎽</div>
+        <div class="prod-label">جلابة صيفية</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">جلابة</div>
+        <div class="product-name">جلابة صيفية خفيفة</div>
+        <p class="product-desc">قماش خفيف وهوائي لأجواء الصيف، بألوان متعددة وتصاميم مميزة</p>
+        <div class="product-footer">
+          <div class="product-price"><span>من</span>200 درهم</div>
+          <a href="#order" class="btn-order">اطلب الآن</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="product-card">
+      <div class="product-img-placeholder">
+        <div class="product-badge" style="position:absolute;top:16px;right:16px; background:#8B6914;">طلب خاص</div>
+        <div class="prod-icon">✨</div>
+        <div class="prod-label">جلابة العروسة</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">مناسبات</div>
+        <div class="product-name">جلابة الأفراح والمناسبات</div>
+        <p class="product-desc">جلابة مطرزة يدوياً للمناسبات الخاصة والأعراس، بحلي فاخرة</p>
+        <div class="product-footer">
+          <div class="product-price"><span>من</span>500 درهم</div>
+          <a href="#order" class="btn-order">اطلب الآن</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="product-card">
+      <div class="product-img-placeholder">
+        <div class="prod-icon">🧥</div>
+        <div class="prod-label">برنوس رجالي</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">ثياب</div>
+        <div class="product-name">برنوس رجالي صوف</div>
+        <p class="product-desc">برنوس مغربي أصيل من الصوف الطبيعي، دافئ وفاخر لفصل الشتاء</p>
+        <div class="product-footer">
+          <div class="product-price"><span>من</span>600 درهم</div>
+          <a href="#order" class="btn-order">اطلب الآن</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ORDER SECTION -->
+<section class="order-section" id="order">
+  <div class="section-header">
+    <div class="section-tag">✦ اطلب الآن</div>
+    <h2 class="section-title">أرسل طلبيتك</h2>
+    <div class="section-line"></div>
+    <p style="color:rgba(240,230,204,0.45); font-size:0.88rem; margin-top:16px;">
+      املأ النموذج وسنتواصل معك عبر واتساب لتأكيد الطلب
+    </p>
+  </div>
+  <div class="order-container">
+    <div class="order-form">
+      <div class="form-corner tl"></div>
+      <div class="form-corner br"></div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">الاسم الكامل *</label>
+          <input type="text" class="form-input" id="name" placeholder="محمد الأمين..." required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">رقم الهاتف *</label>
+          <input type="tel" class="form-input" id="phone" placeholder="06xxxxxxxx" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">العنوان الكامل *</label>
+        <input type="text" class="form-input" id="address" placeholder="المدينة، الحي، الشارع..." required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">المنتج المطلوب</label>
+          <select class="form-select" id="product">
+            <option value="">اختر المنتج...</option>
+            <option>جلابة مغربية فاخرة</option>
+            <option>جلابة عصرية أنيقة</option>
+            <option>ثوب رجالي فاخر</option>
+            <option>جلابة صيفية خفيفة</option>
+            <option>جلابة الأفراح والمناسبات</option>
+            <option>برنوس رجالي صوف</option>
+            <option>منتج آخر</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">المقاس</label>
+          <select class="form-select" id="size">
+            <option value="">اختر المقاس...</option>
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+            <option>XXL</option>
+            <option>3XL</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">ملاحظات إضافية</label>
+        <textarea class="form-textarea" id="notes" placeholder="اللون المفضل، أي تفاصيل خاصة..."></textarea>
+      </div>
+
+      <button class="btn-submit" onclick="submitOrder()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        إرسال الطلب عبر واتساب
+      </button>
+
+      <div class="whatsapp-note">
+        <div class="wa-icon"></div>
+        سيتم إرسال طلبك مباشرة إلى واتساب الخاص بنا وسنتواصل معك في أقرب وقت
+      </div>
+
+      <div class="success-msg" id="successMsg">
+        <h3>✅ تم إرسال طلبك!</h3>
+        <p>شكراً لك، سيتم تحويلك إلى واتساب لتأكيد الطلب</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="brand-name">DAR LAKBIRA</div>
+      <p>وجهتك الأولى للجلابات والثياب الرجالية المغربية الأصيلة. نجمع بين الأصالة والجودة لنقدم لكم أرقى التشكيلات.</p>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <ul>
+        <li><a href="#products">منتجاتنا</a></li>
+        <li><a href="#features">مميزاتنا</a></li>
+        <li><a href="#order">اطلب الآن</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>تواصل معنا</h4>
+      <ul>
+        <li><a href="https://wa.me/212704965316" target="_blank">📱 واتساب</a></li>
+        <li><a href="https://www.instagram.com/dar_laakbira" target="_blank">📸 انستغرام</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 <span class="gold">DAR LAKBIRA</span> — جميع الحقوق محفوظة</p>
+    <p>صنع بـ ❤️ في <span class="gold">المغرب</span></p>
+  </div>
+</footer>
+
+<script>
+function submitOrder() {
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const address = document.getElementById('address').value.trim();
+  const product = document.getElementById('product').value;
+  const size = document.getElementById('size').value;
+  const notes = document.getElementById('notes').value.trim();
+
+  if (!name || !phone || !address) {
+    alert('⚠️ يرجى ملء جميع الحقول الإلزامية (الاسم، الهاتف، العنوان)');
+    return;
+  }
+
+  const msg = `🛍️ *طلب جديد - DAR LAKBIRA*\n\n` +
+    `👤 *الاسم:* ${name}\n` +
+    `📱 *الهاتف:* ${phone}\n` +
+    `📍 *العنوان:* ${address}\n` +
+    `🧥 *المنتج:* ${product || 'لم يتم التحديد'}\n` +
+    `📐 *المقاس:* ${size || 'لم يتم التحديد'}\n` +
+    `📝 *ملاحظات:* ${notes || 'لا توجد'}\n\n` +
+    `✅ _الرجاء تأكيد الطلب وإعلامي بالسعر والموعد التقريبي للتوصيل_`;
+
+  const encoded = encodeURIComponent(msg);
+  const waUrl = `https://wa.me/212704965316?text=${encoded}`;
+
+  document.getElementById('successMsg').classList.add('show');
+  setTimeout(() => { window.open(waUrl, '_blank'); }, 800);
+}
+
+// Smooth scroll animation on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.animation = 'fadeUp 0.6s ease both';
+      e.target.style.opacity = '1';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.product-card, .feature-card').forEach(el => {
+  el.style.opacity = '0';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
